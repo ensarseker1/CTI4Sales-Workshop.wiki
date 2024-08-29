@@ -337,6 +337,8 @@ This Shodan report provides insights into Tesla's online assets using the TLS ce
 
 This data helps identify where Tesla's SSL-enabled digital assets are located and which organizations are hosting them.
 
+> **[Search Query Examples for Shodan](https://www.shodan.io/search/examples)**
+
 The following tools can also help us find domains and subdomains related to a given domain. The quickest way to gather a large number of subdomains is by searching through external sources. The most commonly used tools for this purpose are listed below (for optimal results, configure the API keys):
 
 * [BBOT](https://github.com/blacklanternsecurity/bbot)
@@ -398,3 +400,4 @@ At times, attackers or even employees might post company-related content on past
 
 ## Google Dorks
 Google dorks, though an old technique, remain a powerful tool for uncovering exposed information that shouldn't be publicly accessible. However, the challenge lies in the fact that the [Google Hacking Database](https://www.exploit-db.com/google-hacking-database) contains thousands of potential queries, making it impractical to run them all manually.
+***

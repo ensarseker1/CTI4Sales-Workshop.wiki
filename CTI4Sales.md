@@ -392,3 +392,9 @@ These platforms help you check whether any of the email addresses tied to your t
 Credentials and APIs can sometimes be exposed in public repositories belonging to a company or its employees on GitHub. To detect such leaks, you can use the tool [Leakos](https://github.com/carlospolop/Leakos) to download all the public repositories of an organization and its developers, then automatically run [Gitleaks](https://github.com/zricethezav/gitleaks) over them.
 
 Leakos can also be used to scan all the text in provided URLs with Gitleaks, as websites might occasionally contain exposed secrets as well.
+
+## Paste Leaks
+At times, attackers or even employees might post company-related content on paste sites. While this content may or may not contain sensitive information, it’s valuable to search for it. You can use the tool [Pastos](https://github.com/carlospolop/Pastos) to simultaneously search across more than 80 paste sites for potential leaks.
+
+## Google Dorks
+Google dorks, though an old technique, remain a powerful tool for uncovering exposed information that shouldn't be publicly accessible. However, the challenge lies in the fact that the [Google Hacking Database](https://www.exploit-db.com/google-hacking-database) contains thousands of potential queries, making it impractical to run them all manually.

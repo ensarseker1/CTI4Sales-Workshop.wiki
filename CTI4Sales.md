@@ -300,4 +300,95 @@ For more, please read: https://swarm.ptsecurity.com/discovering-domains-via-a-ti
 
 ## DMARC Information
 
-You can use a web such as https://dmarc.live/info/google.com or a tool such as https://github.com/Tedixx/dmarc-subdomains to find domains and subdomain sharing the same dmarc information.
+You can use a web such as https://dmarc.live/info/google.com or a tool such as https://github.com/Tedixx/dmarc-subdomains to find domains and subdomains sharing the same dmarc information.
+
+## Passive Takeover
+
+The process involves using passive DNS data to identify these vulnerable records, then spinning up cloud instances with matching IPs to hijack the domain. The technique is relatively straightforward but requires financial resources for cloud instances and access to passive DNS data. This approach is often opportunistic, targeting random domains rather than specific ones.
+
+For more, please read: https://kmsec.uk/blog/passive-takeover/
+
+## Other Techniques
+
+If you know the organization that owns the IP space, you can search for it on Shodan using the query: > org:"Tesla, Inc.". This will help you find hosts associated with the organization and potentially uncover unexpected domains listed in their TLS certificates.
+
+Alternatively, you can access the TLS certificate of the main website to obtain the organization name and then search for that name within the TLS certificates of all web pages known by Shodan using the filter > ssl:"Tesla Motors". Tools like sslsearch can also assist in this process.
+
+<img width="1163" alt="image" src="https://github.com/user-attachments/assets/d61f6c36-1d1b-4bf3-8546-74977c242d90">
+
+These Shodan results provide an overview of Tesla’s online presence and security landscape:
+
+* Countries: The highest number of IP addresses associated with Tesla are in India, followed by the United States, Brazil, the United Kingdom, and Canada.
+* Ports: The most common open ports are 80 (HTTP), 443 (HTTPS), and 7547 (used for remote management).
+* Organizations: The majority of IPs are associated with Amazon.com, Inc. and other hosting services like Incapsula and Fly.io.
+* Vulnerabilities: The report highlights some potential vulnerabilities, such as FREAK, Logjam, and others, that could be present on Tesla-related systems.
+
+This report can help identify where Tesla’s digital assets are located, what services are exposed, and what potential risks they might face.
+
+<img width="1156" alt="image" src="https://github.com/user-attachments/assets/3e588019-ef88-4ece-af5e-09d73936a819">
+
+This Shodan report provides insights into Tesla's online assets using the TLS certificate filter "Tesla Motors":
+
+* Total Results: There are 4,531 results found.
+* Countries: The majority of these assets are located in the United States (1,514), followed by India (327), Germany (253), Japan (227), and the United Kingdom (179).
+* Ports: Most assets are accessible via port 443 (HTTPS), with a small number using port 2083 (cPanel).
+* Organizations: Many assets are hosted by Akamai Technologies, Inc., and Amazon.com, Inc.
+* Vulnerabilities: No specific vulnerability information is available for these assets.
+
+This data helps identify where Tesla's SSL-enabled digital assets are located and which organizations are hosting them.
+
+The following tools can also help us find domains and subdomains related to a given domain. The quickest way to gather a large number of subdomains is by searching through external sources. The most commonly used tools for this purpose are listed below (for optimal results, configure the API keys):
+
+* [BBOT](https://github.com/blacklanternsecurity/bbot)
+* [Amass](https://github.com/owasp-amass/amass)
+* [Subfinder](https://github.com/projectdiscovery/subfinder)
+* [Findomain](https://github.com/Findomain/Findomain)
+* [OneForAll](https://github.com/shmilylty/OneForAll/tree/master/docs/en-us)
+* [Assetfinder](https://github.com/tomnomnom/assetfinder)
+* [Sudomy](https://github.com/Screetsec/Sudomy)
+* [Vita](https://github.com/junnlikestea/vita)
+* [theHarvester](https://github.com/laramies/theHarvester)
+* [SubDomainizer](https://github.com/nsonaniya2010/SubDomainizer)
+* [Subscraper](https://github.com/Cillian-Collins/subscraper)
+* [Censys-Subdomain-Finder](https://github.com/christophetd/censys-subdomain-finder)
+
+Some other useful tools for asset discovery:
+
+* [crt.sh](crt.sh) - Certificate Search
+* [Gau](https://github.com/lc/gau) - Fetch known URLs from AlienVault's Open Threat Exchange, the Wayback Machine, and Common Crawl.
+* [RapidDNS](https://rapiddns.io/) - A DNS query tool that makes querying subdomains or sites of the same IP easy!
+* [Masscan](https://github.com/robertdavidgraham/masscan) - TCP port scanner that spews SYN packets asynchronously, scanning the entire Internet in under 5 minutes.
+* [Brutespray](https://github.com/x90skysn3k/brutespray) - Bruteforcing from various scanner output - Automatically attempts default creds on found services.
+* [DNS Checker](https://dnschecker.org/all-tools.php) - All Online Tools by DNS Checker
+
+## Public Buckets
+Public buckets refer to cloud storage buckets that are mistakenly or intentionally left accessible to the public, allowing anyone to view, download, or even modify the contents. These buckets are often hosted on platforms like Amazon S3, Google Cloud Storage, or Azure Blob Storage. Misconfigured public buckets can expose sensitive information, leading to data breaches.
+
+* [GrayhatWarfare](https://buckets.grayhatwarfare.com/): This tool provides a searchable database of publicly accessible buckets, helping users discover exposed data.
+
+* [OpenBuckets](https://www.openbuckets.io/): This tool allows for searching and monitoring of public cloud storage buckets, alerting users to potential data leaks.
+
+Using these tools, security professionals can identify and mitigate risks associated with public buckets, ensuring sensitive data is properly secured.
+
+## Email Discovery
+With the domains and subdomains within your scope, you have everything needed to start searching for company emails. Below are some of the most effective APIs and tools for finding corporate email addresses:
+
+* [theHarvester](https://github.com/laramies/theHarvester)
+* [Hunter.io](https://hunter.io/) 
+* [Snov.io](https://app.snov.io/) 
+* [Minelead.io](https://minelead.io/) 
+
+These tools help you efficiently gather email addresses associated with the domains you've identified.
+
+## Credential Leaks
+With the domains, subdomains, and emails you’ve gathered, you can begin searching for any credentials that may have been leaked in the past associated with those emails. Here are two useful tools:
+
+* [Leak Lookup](https://leak-lookup.com/)
+* [DeHashed](https://www.dehashed.com/)
+
+These platforms help you check whether any of the email addresses tied to your target have been compromised in previous data breaches.
+
+## GitHub Leaks
+Credentials and APIs can sometimes be exposed in public repositories belonging to a company or its employees on GitHub. To detect such leaks, you can use the tool [Leakos](https://github.com/carlospolop/Leakos) to download all the public repositories of an organization and its developers, then automatically run [Gitleaks](https://github.com/zricethezav/gitleaks) over them.
+
+Leakos can also be used to scan all the text in provided URLs with Gitleaks, as websites might occasionally contain exposed secrets as well.
